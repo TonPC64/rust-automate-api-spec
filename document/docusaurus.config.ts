@@ -6,8 +6,11 @@ const config: Config = {
   title: 'Rust Automate API Spec',
   tagline: 'Automated OpenAPI specs from Rust code',
 
-  url: 'https://example.github.io',
+  url: 'https://tonpc64.github.io',
   baseUrl: process.env.DEPLOY_BASE_URL || '/',
+
+  organizationName: 'TonPC64',
+  projectName: 'rust-automate-api-spec',
 
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
