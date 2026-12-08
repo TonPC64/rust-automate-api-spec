@@ -1,0 +1,10 @@
+[package]
+name = "spec-gen"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum-api = { path = "../axum-api" }
+actix-api = { path = "../actix-api" }
+rocket-api = { path = "../rocket-api" }
+utoipa.workspace = true

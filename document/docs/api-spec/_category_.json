@@ -1,0 +1,8 @@
+{
+  "label": "API Spec",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "OpenAPI specs generated from Rust web servers via utoipa"
+  }
+}

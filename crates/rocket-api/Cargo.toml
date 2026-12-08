@@ -1,0 +1,9 @@
+[package]
+name = "rocket-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rocket = { version = "0.5", features = ["json"] }
+serde.workspace = true
+utoipa.workspace = true

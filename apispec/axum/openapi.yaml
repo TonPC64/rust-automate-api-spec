@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI Example API - Axum
+  description: This is a sample Axum server with automated OpenAPI spec generation.
+  contact:
+    name: API Support
+    url: http://www.swagger.io/support
+    email: support@swagger.io
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.0
+servers:
+- url: http://localhost:8081/api/v1
+  description: Local Axum Server
+paths:
+  /api/v1/examples:
+    get:
+      tags:
+      - internal
+      summary: Get an example
+      description: |
+        ### Get Example Endpoint
+
+        Returns a sample JSON response for the **GET** `/api/v1/examples` endpoint.
+      operationId: get_example
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags:
+      - internal
+      summary: Create an example
+      operationId: create_example
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleRequest'
+        required: true
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/examples/{id}:
+    put:
+      tags:
+      - internal
+      summary: Update an example
+      operationId: update_example
+      parameters:
+      - name: id
+        in: path
+        description: Example ID
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleRequest'
+        required: true
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags:
+      - internal
+      summary: Delete an example
+      operationId: delete_example
+      parameters:
+      - name: id
+        in: path
+        description: Example ID
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+      - code
+      - error
+      properties:
+        code:
+          type: integer
+          format: int32
+          minimum: 0
+        error:
+          type: string
+    ExampleRequest:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+    Response:
+      type: object
+      required:
+      - message
+      - status
+      properties:
+        message:
+          type: string
+        status:
+          type: integer
+          format: int32
+          minimum: 0
+  securitySchemes:
+    BasicAuth:
+      type: http
+      scheme: basic
